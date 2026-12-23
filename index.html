@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#271C2A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Inner Flame">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<title>Inner Flame</title>
+<link rel="stylesheet" href="ember.css">
+</head>
+<body>
+<!-- Logo opening. The iPhone app has its own, so it is removed there. A tap skips it. -->
+<div class="opening" id="opening" aria-hidden="true" onclick="this.remove()"><div><span class="logo" style="--w:124px"><img src="logo-back.png" alt=""><img class="lit" src="logo-flame.png" alt=""><img src="logo-front.png" alt=""></span><b>Inner Flame</b></div></div>
+<script>(function(o){if(window.top!==window.self||(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.look))o.remove();else setTimeout(function(){o.remove();},4600);})(document.getElementById('opening'));</script>
+
+<div class="app">
+
+<!-- ══ TOP BAR ═══════════════════════════════════════════════════ -->
+<!-- ══ TODAY ══ -->
+<div class="panel active" id="panel-today">
+  <section id="cycle-hero" aria-label="Where you are in your cycle">
+    <p class="hello" id="greeting-msg"></p>
+    <h2 class="title" id="wave-title"></h2>
+    <p class="hello" id="wave-day"></p>
+    <button id="cycle-wave" aria-label="Read about the four phases" onclick="showTab('phases')"></button>
+    <p class="wave-text" id="wave-text"></p>
+  </section>
+
+  <section class="day" aria-labelledby="day-h">
+    <div class="day-top"><h3 id="day-h">How’s today?</h3><span id="same-as"></span></div>
+    <div class="day-row" id="mood-quick-row" role="group" aria-label="Mood">
+      <button class="ic mood-quick-btn" data-mood="Great" onclick="quickMood(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--gold)" transform="translate(12 21) scale(1) translate(-12 -21)" d="M12.3 2c.8 4.300 6.200 6.400 6.200 12.300a6.500 6.700 0 0 1-13 0c0-2.700 1.300-4.500 2.600-5.700.2 1.500.9 2.500 1.800 2.900C9.700 8.300 10.600 4.700 12.300 2z"/></svg><span>Great</span></button>
+      <button class="ic mood-quick-btn" data-mood="Good" onclick="quickMood(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--ember)" transform="translate(12 21) scale(0.84) translate(-12 -21)" d="M12.3 2c.8 4.300 6.200 6.400 6.200 12.300a6.500 6.700 0 0 1-13 0c0-2.700 1.300-4.500 2.600-5.700.2 1.500.9 2.500 1.800 2.900C9.700 8.300 10.600 4.700 12.300 2z"/></svg><span>Good</span></button>
+      <button class="ic mood-quick-btn" data-mood="Okay" onclick="quickMood(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--ember2)" transform="translate(12 21) scale(0.64) translate(-12 -21)" d="M12.3 2c.8 4.300 6.200 6.400 6.200 12.300a6.500 6.700 0 0 1-13 0c0-2.700 1.300-4.500 2.600-5.700.2 1.500.9 2.500 1.800 2.900C9.700 8.300 10.600 4.700 12.300 2z"/></svg><span>Okay</span></button>
+      <button class="ic mood-quick-btn" data-mood="Low" onclick="quickMood(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--rose)" transform="translate(12 21) scale(0.44) translate(-12 -21)" d="M12.3 2c.8 4.300 6.200 6.400 6.200 12.300a6.500 6.700 0 0 1-13 0c0-2.700 1.300-4.500 2.600-5.700.2 1.500.9 2.500 1.800 2.900C9.700 8.300 10.600 4.700 12.300 2z"/></svg><span>Low</span></button>
+      <button class="ic mood-quick-btn" data-mood="Awful" onclick="quickMood(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="17.500" r="3.200" fill="none" stroke="var(--dim)" stroke-width="1.600"/></svg><span>Awful</span></button>
+    </div>
+    <div id="day-rest" hidden>
+      <h3>Anything else?</h3>
+      <div class="sx-row" id="quick-sx"></div>
+      <div id="q-flow" hidden><div class="day-row" role="group" aria-label="Bleeding">
+      <button class="ic q-btn" data-flow="none" onclick="quickSet('flow','none')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.500" r="6" fill="none" stroke="var(--dim)" stroke-width="1.500" stroke-dasharray="2.500 2.500"/></svg><span>None</span></button>
+      <button class="ic q-btn" data-flow="spot" onclick="quickSet('flow','spot')"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--ember)" transform="translate(12 21) scale(0.42) translate(-12 -21)" d="M12 3s-6.500 7.300-6.500 11.600a6.500 6.400 0 0 0 13 0C18.500 10.300 12 3 12 3z"/></svg><span>Spotting</span></button>
+      <button class="ic q-btn" data-flow="light" onclick="quickSet('flow','light')"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--ember)" transform="translate(12 21) scale(0.62) translate(-12 -21)" d="M12 3s-6.500 7.300-6.500 11.600a6.500 6.400 0 0 0 13 0C18.500 10.300 12 3 12 3z"/></svg><span>Light</span></button>
+      <button class="ic q-btn" data-flow="medium" onclick="quickSet('flow','medium')"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--ember)" transform="translate(12 21) scale(0.82) translate(-12 -21)" d="M12 3s-6.500 7.300-6.500 11.600a6.500 6.400 0 0 0 13 0C18.500 10.300 12 3 12 3z"/></svg><span>Medium</span></button>
+      <button class="ic q-btn" data-flow="heavy" onclick="quickSet('flow','heavy')"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--ember)" transform="translate(12 21) scale(1) translate(-12 -21)" d="M12 3s-6.500 7.300-6.500 11.600a6.500 6.400 0 0 0 13 0C18.500 10.300 12 3 12 3z"/></svg><span>Heavy</span></button>
+    </div></div>
+    </div>
+    <p class="reply" id="reply" role="status"></p>
+    <div class="day-more"><button id="day-else"></button><span id="catch-up"></span></div>
+  </section>
+
+  <div id="pmdd-card"></div>
+  <div id="example-bar"></div>
+</div>
+
+<!-- ══ LOG OVERLAY (full-screen slide-up form) ════════════════════ -->
+<div class="log-overlay" id="log-overlay">
+  <div class="log-header">
+    <div class="log-header-left">
+      <button class="log-back" aria-label="Close" onclick="closeLogOverlay()">&#8249;</button>
+      <div>
+        <h2 class="log-title">Your day</h2>
+        <div class="log-date-sub" id="log-date-display"></div>
+      </div>
+    </div>
+    <button class="log-save-btn" onclick="saveLog()">Save</button>
+  </div>
+  <div class="log-body">
+
+    <!-- Date picker (hidden — uses today by default, accessible via calendar) -->
+    <input type="date" id="log-date" style="display:none">
+
+    <!-- Flow -->
+    <div class="log-section">
+      <div class="log-section-title">Bleeding</div>
+      <div class="flow-row" id="flow-row">
+        <button class="flow-chip" data-flow="none" onclick="selectFlow('none')">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/></svg>
+          <span>None</span>
+        </button>
+        <button class="flow-chip" data-flow="spot" onclick="selectFlow('spot')">
+          <svg viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9 3C9 3 5 8 5 11a4 4 0 008 0c0-3-4-8-4-8z" opacity="0.4"/></svg>
+          <span>Spotting</span>
+        </button>
+        <button class="flow-chip" data-flow="light" onclick="selectFlow('light')">
+          <svg viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9 3C9 3 5 8 5 11a4 4 0 008 0c0-3-4-8-4-8z" opacity="0.65"/></svg>
+          <span>Light</span>
+        </button>
+        <button class="flow-chip" data-flow="medium" onclick="selectFlow('medium')">
+          <svg viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9 3C9 3 5 8 5 11a4 4 0 008 0c0-3-4-8-4-8z" opacity="0.85"/></svg>
+          <span>Medium</span>
+        </button>
+        <button class="flow-chip" data-flow="heavy" onclick="selectFlow('heavy')">
+          <svg viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M9 3C9 3 5 8 5 11a4 4 0 008 0c0-3-4-8-4-8z"/></svg>
+          <span>Heavy</span>
+        </button>
+      </div>
+      <div class="tooltip-box" id="tip-flow">Flow intensity helps track cycle patterns over time. Spotting is light bleeding outside your expected period.</div>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="log-section">
+      <div class="log-section-title">Symptoms <button type="button" class="info" aria-label="About this" onclick="toggleTip('tip-sx')">&#9432;</button></div>
+      <div class="tooltip-box" id="tip-sx">Select all that apply today. These build your pattern data over time.</div>
+      <div class="chip-grid" id="symptom-grid"></div>
+    </div>
+
+    <!-- Mood -->
+    <div class="log-section">
+      <div class="log-section-title">Mood <button type="button" class="info" aria-label="About this" onclick="toggleTip('tip-mood')">&#9432;</button></div>
+      <div class="tooltip-box" id="tip-mood">Select all moods that apply. Low oestrogen directly affects serotonin — mood changes are neurological, not a sign of weakness.</div>
+      <div class="mood-row" id="mood-grid"></div>
+      <div style="margin-top:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <label style="margin:0;">How strong</label>
+          <span class="slider-end"><button type="button" class="slider-x" id="mood-intensity-x" onclick="setSlider('mood-intensity',null)">Clear</button><span class="slider-val" id="mi-display">Not set</span></span>
+        </div>
+        <input type="range" id="mood-intensity" aria-label="How strong" min="1" max="5" value="3" aria-describedby="mi-display">
+        <div class="slider-labels"><span>Mild</span><span>Intense</span></div>
+      </div>
+    </div>
+
+    <!-- Energy & Sleep -->
+    <div class="log-section">
+      <div class="log-section-title">Energy and sleep</div>
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <label style="margin:0;">Energy</label>
+          <span class="slider-end"><button type="button" class="slider-x" id="energy-slider-x" onclick="setSlider('energy-slider',null)">Clear</button><span class="slider-val" id="energy-display">Not set</span></span>
+        </div>
+        <input type="range" id="energy-slider" aria-label="Energy" min="1" max="5" value="3" aria-describedby="energy-display">
+        <div class="slider-labels"><span>Exhausted</span><span>Energised</span></div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <label style="margin:0;">Sleep</label>
+          <span class="slider-end"><button type="button" class="slider-x" id="sleep-slider-x" onclick="setSlider('sleep-slider',null)">Clear</button><span class="slider-val" id="sleep-display">Not set</span></span>
+        </div>
+        <div id="sleep-scale-wrap">
+          <input type="range" id="sleep-slider" aria-label="Sleep" min="1" max="5" value="3" aria-describedby="sleep-display">
+          <div class="slider-labels"><span>Poor</span><span>Great</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="log-section">
+      <div class="log-section-title">Notes</div>
+      <textarea id="log-notes" placeholder="Anything else worth noting today..."></textarea>
+    </div>
+
+    <details class="fold log-more" id="log-more"><summary>Triggers, tags, movement and medicines</summary>
+<!-- Triggers -->
+    <div class="log-section">
+      <div class="log-section-title">Triggers <button type="button" class="info" aria-label="About this" onclick="toggleTip('tip-trig')">&#9432;</button></div>
+      <div class="tooltip-box" id="tip-trig">Lifestyle factors that may worsen symptoms. Logging them reveals correlations over time.</div>
+      <div class="chip-grid" id="trigger-grid"></div>
+    </div>
+
+    <!-- Custom tags -->
+    <div class="log-section">
+      <div class="log-section-title">Your tags</div>
+      <div id="custom-tag-grid" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="new-tag-input" aria-label="New tag" placeholder="New tag" style="flex:1;">
+        <button class="go" onclick="addQuickTag()">Add</button>
+      </div>
+    </div>
+
+    <!-- Activity & Water -->
+    <div class="log-section">
+      <div class="log-section-title">Movement and water</div>
+      <div class="form-row full" style="margin-bottom:14px;">
+        <div>
+          <label for="activity-select">Movement</label>
+          <select id="activity-select">
+            <option value="">Not set</option>
+            <option value="rest">Rest day</option>
+            <option value="light">Light (walk, yoga)</option>
+            <option value="moderate">Moderate (30 min+)</option>
+            <option value="intense">Intense (vigorous)</option>
+          </select>
+        </div>
+        <div>
+          <label>Water</label>
+          <div class="water-row" id="water-row"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Meds reminder -->
+    <div class="log-section" id="log-meds-section">
+      <div class="log-section-title">HRT and medicines</div>
+      <div id="log-meds-list"></div>
+      <button class="text-btn" style="padding:0" onclick="closeLogOverlay();showTab('meds');">Change these &#8250;</button>
+    </div>
+
+  </details>
+
+  </div><!-- /log-body -->
+
+  </div><!-- /log-overlay -->
+
+<!-- ══ CYCLE ══ -->
+<div class="panel" id="panel-cycle">
+  <header class="pg"><h2 id="cal-month-label" aria-live="polite"></h2><span class="pg-nav"><button id="cal-now" onclick="calToday()" hidden>Today</button><button class="arr" aria-label="Previous month" onclick="changeMonth(-1)">&#8249;</button><button class="arr" aria-label="Next month" onclick="changeMonth(1)">&#8250;</button></span></header>
+  <div class="cal-grid" id="cal-grid"></div>
+  <div class="cal-key" id="cal-key"></div>
+  <section class="day" id="phase-card" aria-label="Where you are in your cycle"></section>
+  <ul class="links"><li><button onclick="showTab('noticed')"><span>What you’ve noticed</span><i class="go-i"></i></button></li><li><button onclick="showTab('phases')"><span>The four phases</span><i class="go-i"></i></button></li><li><button onclick="showTab('past')"><span>Add a past period</span><i class="go-i"></i></button></li></ul>
+</div>
+
+<!-- ══ WHAT YOU’VE NOTICED ══ -->
+<div class="panel" id="panel-noticed">
+  <button class="back" onclick="showTab('cycle')"><i></i>Cycle</button>
+  <h2 class="title" tabindex="-1">What you’ve noticed</h2>
+  <div id="nt"></div>
+  <details class="fold" id="nt-all"><summary>Everything you’ve logged</summary><div id="nt-counts"></div></details>
+</div>
+
+<!-- ══ THE FOUR PHASES ══ -->
+<div class="panel" id="panel-phases">
+  <button class="back" onclick="showTab('cycle')"><i></i>Cycle</button>
+  <h2 class="title" tabindex="-1">The four phases</h2>
+  <p class="lead" id="cy-guide-note"></p>
+  <ol id="cy-guide"></ol>
+</div>
+
+<!-- ══ ADD A PAST PERIOD ══ -->
+<div class="panel" id="panel-past">
+  <button class="back" onclick="showTab('cycle')"><i></i>Cycle</button>
+  <h2 class="title" tabindex="-1">Add a past period</h2>
+  <section class="day">
+      <div class="form-row"><div><label for="period-start-date">First day</label><input type="date" id="period-start-date"></div><div><label for="period-end-date">Last day</label><input type="date" id="period-end-date"></div></div>
+      <label for="period-flow-select">Bleeding</label>
+      <select id="period-flow-select"><option value="medium">Medium</option><option value="light">Light</option><option value="heavy">Heavy</option><option value="spot">Spotting</option></select>
+      <button class="go wide" onclick="logPeriodRange()">Add period</button>
+      <div id="period-log-status" class="hint" role="status"></div>
+    </section>
+  <section class="day" id="usual-len"><h3>Usual cycle length</h3>
+      <p class="hint">Used until you have logged three periods.</p>
+      <input type="hidden" id="cal-period-len">
+      <label for="cal-cycle-len">Usual days between periods</label>
+      <div class="inline"><input type="number" id="cal-cycle-len" min="15" max="90" placeholder="e.g. 28"><button class="go" onclick="saveCycleSettingsFromCal()">Save</button></div>
+      <div id="cal-cycle-confirm" class="ok" role="status" style="display:none">Saved</div>
+    </section>
+</div>
+
+<!-- ══ RECORD ══ -->
+<div class="panel" id="panel-record">
+  <span class="logo tab-logo" style="--w:40px" aria-hidden="true"><img src="logo-back.png" alt=""><img class="lit" src="logo-flame.png" alt=""><img src="logo-front.png" alt=""></span>
+  <h2 class="title">Your record</h2>
+  <button class="me" onclick="showTab('you')"><span class="profile-avatar" id="me-av" aria-hidden="true"></span><span class="me-t"><b id="me-name"></b><span>Settings and backup</span></span><i class="go-i"></i></button>
+  <ul class="links"><li><button onclick="showTab('journal')"><span>Journal</span><i class="go-i"></i></button></li><li><button onclick="showTab('meds')"><span>HRT and medicines</span><i class="go-i"></i></button></li><li><button onclick="showTab('bloods')"><span>Blood results</span><i class="go-i"></i></button></li><li><button onclick="showTab('checkins')"><span>Check-ins</span><i class="go-i"></i></button></li><li><button onclick="showTab('gp')"><span>Page for your GP</span><i class="go-i"></i></button></li></ul>
+</div>
+
+<!-- ══ JOURNAL ══ -->
+<div class="panel" id="panel-journal">
+  <button class="back" onclick="showTab('record')"><i></i>Record</button>
+  <h2 class="title" tabindex="-1">Journal</h2>
+  <div class="sx-row j-filter" id="j-filter" role="group" aria-label="Show"></div>
+  <div id="history-list"></div>
+</div>
+
+<!-- ══ HRT AND MEDICINES ══ -->
+<div class="panel" id="panel-meds">
+  <button class="back" onclick="showTab('record')"><i></i>Record</button>
+  <h2 class="title" tabindex="-1">HRT and medicines</h2>
+  <p class="intro">Keep track of what you take, and when it changes.</p>
+<section class="day" id="med-section" aria-label="HRT and medicines">
+    <div id="med-list"></div>
+    <details class="madd"><summary>Add a medicine</summary>
+      <label for="med-name">Name</label><input type="text" id="med-name" placeholder="e.g. Oestrogen patch">
+      <label for="med-type">Type</label><select id="med-type"><option value="patch">Patch</option><option value="gel">Gel</option><option value="spray">Spray</option><option value="pill">Pill or tablet</option><option value="pessary">Pessary or vaginal cream</option><option value="coil">Hormonal coil</option><option value="injection">Injection</option><option value="other">Other</option></select>
+      <label for="med-dose">Dose, as written on the pack</label><input type="text" id="med-dose" placeholder="e.g. 50 micrograms">
+      <label for="med-freq">How often</label><select id="med-freq"><option value="daily">Daily</option><option value="twice">Twice daily</option><option value="alternate">Alternate days</option><option value="twiceweek">Twice a week</option><option value="weekly">Weekly</option><option value="cyclic">Part of each month</option><option value="asneeded">As needed</option><option value="fitted">Fitted, stays in</option></select>
+      <label for="med-start">Date you started (leave blank if unsure)</label><input type="date" id="med-start">
+      <button class="go wide" onclick="addMed()">Add</button>
+    </details>
+  </section>
+  <p class="after">Talk to your GP or pharmacist before changing how you take a medicine.</p>
+</div>
+
+<!-- ══ BLOOD RESULTS ══ -->
+<div class="panel" id="panel-bloods">
+  <button class="back" onclick="showTab('record')"><i></i>Record</button>
+  <h2 class="title" tabindex="-1">Blood results</h2>
+  <p class="intro">Keep your results in one place, ready for your next appointment.</p>
+<section class="day" aria-label="Blood results">
+    <div id="blood-history"></div>
+    <div id="blood-save-status" class="hint" role="status"></div>
+    <details class="madd" id="blood-fold"><summary>Add blood results</summary>
+      <p class="hint">Copy the values exactly as they appear on your results. Inner Flame keeps them for you and doesn’t interpret them.</p>
+      <div class="seg"><button id="blood-tab-manual" onclick="switchBloodTab('manual')">Type in</button><button id="blood-tab-paste" onclick="switchBloodTab('paste')">Paste</button><button id="blood-tab-import" onclick="switchBloodTab('import')">File</button></div>
+      <div id="blood-panel-import">
+        <p class="hint">Works with CSV or text files, such as those from Medichecks, Thriva or Bluecrest. You can check every value before saving.</p>
+        <button class="line-btn wide" onclick="document.getElementById('blood-import-file').click()">Choose a file</button>
+        <input type="file" id="blood-import-file" accept=".csv,.txt" style="display:none" onchange="importBloodFile(event)">
+        <div id="blood-import-status" class="hint"></div>
+        <div id="blood-import-preview" style="display:none"><p class="ok">Check these values, then save</p><div id="blood-preview-fields"></div><button class="go wide" onclick="saveBloodFromImport()">Save results</button><div id="blood-import-save-status" class="hint"></div></div>
+      </div>
+      <div id="blood-panel-paste" style="display:none">
+        <label for="blood-paste-text">Text from your results letter or email</label>
+        <textarea id="blood-paste-text" placeholder="e.g. FSH 14.2 IU/L&#10;LH 8.5 IU/L&#10;Oestradiol 180 pmol/L"></textarea>
+        <button class="line-btn wide" onclick="parseBloodPaste()">Find the values</button>
+        <div id="blood-paste-status" class="hint"></div>
+        <div id="blood-paste-preview" style="display:none"><p class="ok">Check these values, then save</p><div id="blood-paste-fields"></div><button class="go wide" onclick="saveBloodFromPaste()">Save results</button></div>
+      </div>
+      <div id="blood-panel-manual" style="display:none">
+    <div class="form-row">
+      <div><label for="blood-date">Date of test</label><input type="date" id="blood-date"></div>
+      <div><label for="blood-lab">Lab / source</label><input type="text" id="blood-lab" placeholder="e.g. NHS, Medichecks"></div>
+    </div>
+    <div class="blood-marker-grid">
+      <div><label for="blood-fsh">FSH (IU/L)</label><input type="number" id="blood-fsh" placeholder="e.g. 14.2" step="0.1"></div>
+      <div><label for="blood-lh">LH (IU/L)</label><input type="number" id="blood-lh" placeholder="e.g. 8.5" step="0.1"></div>
+      <div><label for="blood-e2">Oestradiol (pmol/L)</label><input type="number" id="blood-e2" placeholder="e.g. 180" step="0.1"></div>
+      <div><label for="blood-prog">Progesterone (nmol/L)</label><input type="number" id="blood-prog" placeholder="e.g. 2.1" step="0.1"></div>
+      <div><label for="blood-testo">Testosterone (nmol/L)</label><input type="number" id="blood-testo" placeholder="e.g. 0.9" step="0.1"></div>
+      <div><label for="blood-tsh">TSH (mIU/L)</label><input type="number" id="blood-tsh" placeholder="e.g. 2.3" step="0.1"></div>
+      <div><label for="blood-vitd">Vit D (nmol/L)</label><input type="number" id="blood-vitd" placeholder="e.g. 62" step="0.1"></div>
+      <div><label for="blood-ferritin">Ferritin (ug/L)</label><input type="number" id="blood-ferritin" placeholder="e.g. 45" step="0.1"></div>
+    </div>
+    <div><label for="blood-notes">Notes</label><input type="text" id="blood-notes" placeholder="e.g. fasting sample, cycle day 3"></div>
+    
+      </div>
+      <button class="go wide" id="blood-manual-save-btn" onclick="saveBloodResult()">Save results</button>
+    </details>
+  </section>
+</div>
+
+<!-- ══ CHECK-INS ══ -->
+<div class="panel" id="panel-checkins">
+  <button class="back" onclick="showTab('record')"><i></i>Record</button>
+  <h2 class="title" tabindex="-1">Check-ins</h2>
+  <div id="pmdd-help"></div>
+<section class="day" aria-labelledby="peri-h">
+    <div class="day-top"><h3 id="peri-h">Monthly check-in</h3></div>
+    <p class="lead" id="score-last"></p>
+    <details class="fold" id="peri-fold"><summary>Do this month’s check-in</summary>
+      <p class="hint">How much did each one affect you this month? 0 is not at all, 4 is severely.</p>
+      <div id="peri-score-form"></div>
+      <button class="go wide" onclick="savePeriscore()">Save check-in</button>
+    </details>
+    <details class="fold"><summary>Past check-ins</summary><div id="peri-score-history"></div></details>
+  </section>
+  <section class="day" aria-labelledby="pm-h"><div class="day-top"><h3 id="pm-h">PMDD check-in</h3></div><div id="pmdd-set"></div><details class="fold"><summary>Your PMDD ratings</summary><div id="pmdd-insights"></div></details></section>
+  <details class="fold solo"><summary>Where you might be</summary><div id="stage-box-container"></div></details>
+</div>
+
+<!-- ══ PAGE FOR YOUR GP ══ -->
+<div class="panel" id="panel-gp">
+  <button class="back" onclick="showTab('record')"><i></i>Record</button>
+  <h2 class="title" tabindex="-1">Page for your GP</h2>
+<section class="day card" id="report-card">
+      <p class="gp-lead">Your last three months on one page, to print or save.</p><ul class="gp-in"><li>Your cycles and period days</li><li>Your most logged symptoms</li><li>Sleep, energy and check-ins</li><li>HRT and medicines, with dates</li></ul>
+      <button class="go wide" onclick="generateReport()">Make my report</button>
+      <div id="report-preview"></div>
+    </section>
+</div>
+
+<!-- ══ YOU ═════════════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-you">
+  <button class="back" onclick="showTab('record')"><i></i>Record</button>
+  <div class="profile-hero">
+    <div class="profile-avatar" id="profile-avatar" aria-hidden="true"></div>
+    <div class="profile-t"><h2 class="profile-name" id="profile-name-display">Your profile</h2><div class="profile-sub" id="profile-sub-display"></div></div>
+    <button class="text-btn" onclick="toggleSection('profile-edit-form')">Edit</button>
+  </div>
+  <div class="day" id="profile-edit-form" style="display:none;">
+    <div class="day-top"><h3>About you</h3></div>
+    <div class="form-row full">
+      <div><label for="s-name">Name</label><input type="text" id="s-name" placeholder="Your name" autocomplete="name" autocapitalize="words" onkeydown="if(event.key==='Enter')saveProfile()"><p class="hint">Today greets you by your first name. Your full name goes on the GP report.</p></div>
+      <div><label for="s-dob">Date of birth (optional)</label><input type="date" id="s-dob"></div>
+    </div>
+    <div class="form-row">
+      <div>
+        <label>Height (optional)</label>
+        <div class="unit-toggle">
+          <button class="unit-btn active" id="h-btn-cm" onclick="setHeightUnit('cm')">cm</button>
+          <button class="unit-btn" id="h-btn-ft" onclick="setHeightUnit('ft')">ft/in</button>
+        </div>
+        <div id="h-cm-row"><input type="number" id="s-height" placeholder="e.g. 163" min="100" max="220"></div>
+        <div id="h-ft-row" style="display:none;gap:6px;flex-wrap:wrap;">
+          <input type="number" id="s-height-ft" placeholder="ft" min="4" max="7" style="width:60px;">
+          <input type="number" id="s-height-in" placeholder="in" min="0" max="11" style="width:60px;">
+        </div>
+      </div>
+      <div>
+        <label>Weight (optional)</label>
+        <div class="unit-toggle">
+          <button class="unit-btn active" id="w-btn-kg" onclick="setWeightUnit('kg')">kg</button>
+          <button class="unit-btn" id="w-btn-st" onclick="setWeightUnit('st')">st</button>
+          <button class="unit-btn" id="w-btn-lb" onclick="setWeightUnit('lb')">lbs</button>
+        </div>
+        <div id="w-kg-row"><input type="number" id="s-weight-kg" placeholder="e.g. 65" min="30" max="200"></div>
+        <div id="w-st-row" style="display:none;gap:6px;">
+          <input type="number" id="s-weight-st" placeholder="st" min="5" max="30" style="width:60px;">
+          <input type="number" id="s-weight-lbs-part" placeholder="lbs" min="0" max="13" style="width:60px;">
+        </div>
+        <div id="w-lb-row" style="display:none;"><input type="number" id="s-weight-lbs" placeholder="e.g. 143" min="80" max="400"></div>
+      </div>
+    </div>
+    <div id="bmi-display" class="bmi-box" style="display:none;"></div>
+    <button class="go wide" onclick="saveProfile()">Save</button>
+  </div>
+
+
+  <ul class="links"><li><button onclick="showTab('look')"><span>App Colours</span><i class="go-i"></i></button></li><li><button onclick="showTab('extras')"><span>Reminder and your tags</span><i class="go-i"></i></button></li><li><button onclick="showTab('data')"><span>Backup and privacy</span><i class="go-i"></i></button></li><li><button onclick="showTab('learn')"><span>Good to know</span><i class="go-i"></i></button></li></ul>
+
+  <section class="day try" aria-labelledby="try-h">
+    <div class="day-top"><h3 id="try-h">You’re trying an early version</h3></div>
+    <p>It’s a diary, not medical advice, and the wording hasn’t been checked by a doctor or nurse yet.</p>
+    <p>Your entries are only on this phone. Save a backup every week or so, just in case.</p>
+    <p>If something looks odd or feels wrong, tell the friend who sent it to you. That’s what the test is for.</p>
+  </section>
+
+  <div class="about"><span class="logo" style="--w:72px" aria-hidden="true"><img src="logo-back.png" alt=""><img class="lit" src="logo-flame.png" alt=""><img src="logo-front.png" alt=""></span><b>Inner Flame</b><span>Early test version</span></div>
+</div>
+
+<!-- ══ COLOURS ══ -->
+<div class="panel" id="panel-look">
+  <button class="back" onclick="showTab('you')"><i></i>Settings</button>
+  <h2 class="title" tabindex="-1">App Colours</h2>
+  <section class="day" aria-label="Colours">
+    <div class="set set-col"><div class="seg"><button id="theme-dark" onclick="setTheme('dark')">Dark</button><button id="theme-light" onclick="setTheme('light')">Light</button></div><div class="pals" id="pals" role="group" aria-label="Colours"></div></div>
+  </section>
+</div>
+
+<!-- ══ REMINDER AND YOUR TAGS ══ -->
+<div class="panel" id="panel-extras">
+  <button class="back" onclick="showTab('you')"><i></i>Settings</button>
+  <h2 class="title" tabindex="-1">Reminder and your tags</h2>
+  <section class="day" aria-label="Reminder">
+    <div class="set"><div><div class="set-n">Daily reminder</div><div class="set-d">A nudge at 8pm, only while Inner Flame is open</div></div><label class="toggle"><input type="checkbox" id="notif-toggle" aria-label="Daily reminder" onchange="toggleNotif()"><span class="toggle-slider"></span></label></div>
+    <div id="notif-status" class="hint"></div>
+  </section>
+  <section class="day" aria-label="Your own tags">
+    <div class="set set-col"><div><div class="set-n">Your own tags</div><div class="set-d">For anything that isn’t in the lists</div></div>
+      <div id="settings-tag-grid" class="sx-row"></div>
+      <div class="inline"><input type="text" id="settings-tag-input" aria-label="New tag" placeholder="New tag" onkeydown="if(event.key==='Enter')saveCustomTag()"><button class="go" onclick="saveCustomTag()">Add</button></div>
+      <div id="settings-tag-status" class="hint"></div></div>
+  </section>
+</div>
+
+<!-- ══ BACKUP AND PRIVACY ══ -->
+<div class="panel" id="panel-data">
+  <button class="back" onclick="showTab('you')"><i></i>Settings</button>
+  <h2 class="title" tabindex="-1">Backup and privacy</h2>
+  <section class="day" aria-labelledby="bk-h">
+    <div class="day-top"><h3 id="bk-h">Backup</h3></div>
+    <p class="hint">A backup is a copy of everything you’ve logged, so save it somewhere private. iCloud Drive is a good place, because it’s still there if you lose your phone. On an iPhone, choose <strong>Save to Files</strong>.</p>
+    <div class="two"><button class="line-btn" onclick="exportData()">Save a backup</button><button class="line-btn" onclick="document.getElementById('import-file').click()">Open a backup</button></div>
+    <input type="file" id="import-file" accept=".json,application/json" style="display:none" onchange="importData(event)">
+    <p id="last-backup" class="hint"></p>
+    <div id="import-status" class="hint"></div>
+  </section>
+  <section class="day" aria-labelledby="data-h">
+    <div class="day-top"><h3 id="data-h">Your privacy</h3></div>
+    <p class="priv">We don’t hold any personal data about you. What you log stays on this device, and we can’t see it.</p>
+    <div class="set" id="lock-row" hidden><div><div class="set-n" id="lock-n">Lock with Face ID</div><div class="set-d" id="lock-d"></div></div><label class="toggle"><input type="checkbox" id="lock-toggle" aria-labelledby="lock-n" aria-describedby="lock-d" onchange="setLock(this.checked)"><span class="toggle-slider"></span></label></div>
+    <details class="fold"><summary>How your privacy works</summary><div class="hint priv-more">
+      <p><strong>No account.</strong> There’s nothing to sign up to. Your name, date of birth and anything else you add are only used on your own screen.</p>
+      <p><strong>Nothing is sent to us.</strong> No adverts, no tracking, and nothing shared or sold. Health details have extra protection under UK data law (UK GDPR). The safest way to look after yours is never to collect them, so we don’t.</p>
+      <p><strong>This web version.</strong> The page itself is kept on GitHub. Like any website, GitHub can see visitor details such as your internet address. It never gets anything you log.</p>
+      <p><strong>Copies are up to you.</strong> A backup, or a page you print for your GP, is yours to look after. Backups aren’t locked with a password.</p>
+      <p><strong>Your phone’s own backup.</strong> If you back up your iPhone to iCloud or a computer, that copy may include this app. Apple and your settings control that, not us.</p>
+      <p><strong>Deleting.</strong> “Delete all my data” clears everything from this app. It can’t reach backups or pages you’ve already saved.</p></div></details>
+    <div class="day-more"><button class="danger" onclick="clearAllData()">Delete all my data</button></div>
+  </section>
+</div>
+
+<!-- ══ GOOD TO KNOW ══ -->
+<div class="panel" id="panel-learn">
+  <button class="back" onclick="showTab('you')"><i></i>Settings</button>
+  <h2 class="title" tabindex="-1">Good to know</h2>
+  <div id="learn-content" class="rows"></div>
+</div>
+</div>
+
+
+<!-- ══ DETAIL OVERLAY ════════════════════════════════════════════ -->
+<div class="detail-overlay" id="detail-overlay" onclick="closeDetail(event)">
+  <div class="detail-card">
+    <button class="close-btn" onclick="closeDetail()">&#215;</button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<div class="welcome home-first" id="home-first" role="dialog" aria-modal="true" aria-labelledby="hf-h" hidden>
+  <div class="brand"><span class="logo" style="--w:52px" aria-hidden="true"><img src="logo-back.png" alt=""><img class="lit" src="logo-flame.png" alt=""><img src="logo-front.png" alt=""></span>Inner Flame</div>
+  <h1 class="title" id="hf-h" tabindex="-1">First, add it to your Home Screen.</h1>
+  <p class="lead">Please do this before you log anything. What you log here in Safari won’t move across later, and Safari can clear it.</p>
+  <ol class="steps"><li>Tap <b>Share</b> in Safari. If you can’t see it, tap the small button beside the web address first.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>. You may need to tap <b>View More</b> or scroll down to find it.</li><li>Close Safari and open <b>Inner Flame</b> from your Home Screen.</li></ol>
+  <button class="text-btn" onclick="skipHome()">Just have a look here instead</button>
+</div>
+
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Welcome" hidden></div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══ BOTTOM NAV ════════════════════════════════════════════════ -->
+<nav class="bottom-nav" aria-label="Main">
+  <button class="nav-btn active" id="nav-today" onclick="showTab('today')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Today</button>
+  <button class="nav-btn" id="nav-cycle" onclick="showTab('cycle')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Cycle</button>
+  <button class="nav-btn" id="nav-record" onclick="showTab('record')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/></svg>Record</button>
+</nav>
+
+</div><!-- /app -->
+
+<script src="ember.js"></script>
+<script src="web.js"></script>
+</body>
+</html>
